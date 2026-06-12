@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LevelSense.MainPage">
+
+    <Grid x:Name="RootGrid">
+        <!-- Tap to change axis -->
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnGridTapped" NumberOfTapsRequired="1" />
+        </Grid.GestureRecognizers>
+
+        <!-- Background surface (theme-aware) -->
+        <BoxView
+            Color="{AppThemeBinding Light={StaticResource AppSurfaceColorLight},
+                                     Dark={StaticResource AppSurfaceColorDark}}"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <!-- Top overlay: axis and angle -->
+        <StackLayout Orientation="Horizontal"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Start"
+                     Padding="12"
+                     Spacing="20">
+            <Label x:Name="AxisLabel" Text="Axis: X" Style="{StaticResource TitleLabel}" />
+            <Label x:Name="AngleLabel" Text="Angle: 0°" Style="{StaticResource TitleLabel}" />
+        </StackLayout>
+
+        <!-- ±45° markers -->
+        <BoxView x:Name="MarkerLeft"
+                 WidthRequest="14"
+                 HeightRequest="14"
+                 CornerRadius="7"
+                 Color="{AppThemeBinding Light={StaticResource AppAccentColorLight},
+                                         Dark={StaticResource AppAccentColorDark}}"
+                 IsVisible="True"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"/>
+        <Label x:Name="MarkerLeftLabel"
+               Text="-45°"
+               FontSize="12"
+               TextColor="{AppThemeBinding Light={StaticResource AppAccentColorLight},
+                                           Dark={StaticResource AppAccentColorDark}}"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsVisible="True"/>
+
+        <BoxView x:Name="MarkerRight"
+                 WidthRequest="14"
+                 HeightRequest="14"
+                 CornerRadius="7"
+                 Color="{AppThemeBinding Light={StaticResource AppAccentColorLight},
+                                         Dark={StaticResource AppAccentColorDark}}"
+                 IsVisible="True"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"/>
+        <Label x:Name="MarkerRightLabel"
+               Text="+45°"
+               FontSize="12"
+               TextColor="{AppThemeBinding Light={StaticResource AppAccentColorLight},
+                                           Dark={StaticResource AppAccentColorDark}}"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsVisible="True"/>
+
+        <!-- Bubble -->
+        <BoxView x:Name="Bubble"
+                 WidthRequest="50"
+                 HeightRequest="50"
+                 CornerRadius="25"
+                 Color="{AppThemeBinding Light={StaticResource AppAccentColorLight},
+                                         Dark={StaticResource AppAccentColorDark}}"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"/>
+    </Grid>
+
+</ContentPage>
+
+

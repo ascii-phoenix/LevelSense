@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LevelSense.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Theme colors as separate resources -->
+            <Color x:Key="AppBackgroundColorLight">#FFFFFFFF</Color>
+            <Color x:Key="AppBackgroundColorDark">#FF111111</Color>
+
+            <Color x:Key="AppTextColorLight">#FF1A1A1A</Color>
+            <Color x:Key="AppTextColorDark">#FFF5F5F5</Color>
+
+            <Color x:Key="AppAccentColorLight">#FF512BD4</Color>
+            <Color x:Key="AppAccentColorDark">#FF9AA7FF</Color>
+
+            <Color x:Key="AppSurfaceColorLight">#FFF7F7F7</Color>
+            <Color x:Key="AppSurfaceColorDark">#FF1B1B1B</Color>
+
+            <!-- Additional neutrals -->
+            <Color x:Key="AppPlaceholderTextColorLight">#99000000</Color>
+            <Color x:Key="AppPlaceholderTextColorDark">#99FFFFFF</Color>
+            <Color x:Key="AppDividerColorLight">#1F000000</Color>
+            <Color x:Key="AppDividerColorDark">#1FFFFFFF</Color>
+
+            <!-- Design tokens -->
+            <x:Double x:Key="AppCornerRadius">10</x:Double>
+            <x:Double x:Key="AppButtonCornerRadius">12</x:Double>
+            <Thickness x:Key="AppPagePadding">20</Thickness>
+            <Thickness x:Key="AppControlPadding">12,10</Thickness>
+
+            <!-- Brushes -->
+            <SolidColorBrush x:Key="AppSurfaceBrush">
+                <SolidColorBrush.Color>
+                    <AppThemeBinding Light="{StaticResource AppSurfaceColorLight}"
+                                     Dark="{StaticResource AppSurfaceColorDark}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="AppAccentBrush">
+                <SolidColorBrush.Color>
+                    <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                     Dark="{StaticResource AppAccentColorDark}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="AppDividerBrush">
+                <SolidColorBrush.Color>
+                    <AppThemeBinding Light="{StaticResource AppDividerColorLight}"
+                                     Dark="{StaticResource AppDividerColorDark}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+
+            <!-- Base page styling -->
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppBackgroundColorLight}"
+                                         Dark="{StaticResource AppBackgroundColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="{StaticResource AppPagePadding}" />
+            </Style>
+
+            <!-- Base Label style (keyed) + implicit Label based on it -->
+            <Style x:Key="BaseLabel" TargetType="Label">
+                <Setter Property="TextColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppTextColorLight}"
+                                         Dark="{StaticResource AppTextColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="FontFamily" Value="OpenSansRegular" />
+            </Style>
+            <Style TargetType="Label" BasedOn="{StaticResource BaseLabel}" />
+
+            <!-- Explicit Label variants -->
+            <Style x:Key="TitleLabel" TargetType="Label" BasedOn="{StaticResource BaseLabel}">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontFamily" Value="OpenSansSemibold" />
+                <Setter Property="Margin" Value="0,6,0,2" />
+            </Style>
+
+            <Style x:Key="SubtitleLabel" TargetType="Label" BasedOn="{StaticResource BaseLabel}">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Opacity" Value="0.8" />
+                <Setter Property="Margin" Value="0,0,0,8" />
+            </Style>
+
+            <!-- Base Button style (keyed) + implicit Button based on it -->
+            <Style x:Key="BaseButton" TargetType="Button">
+                <Setter Property="BackgroundColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                         Dark="{StaticResource AppAccentColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="OpenSansSemibold" />
+                <Setter Property="CornerRadius" Value="{StaticResource AppButtonCornerRadius}" />
+                <Setter Property="Padding" Value="{StaticResource AppControlPadding}" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#000000" Opacity="0.2" Radius="12" Offset="0,4" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+
+            <!-- Secondary/Outlined button -->
+            <Style x:Key="OutlinedButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                         Dark="{StaticResource AppAccentColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                         Dark="{StaticResource AppAccentColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderWidth" Value="1.5" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Opacity="0" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Inputs -->
+            <Style TargetType="Entry">
+                <Setter Property="TextColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppTextColorLight}"
+                                         Dark="{StaticResource AppTextColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="PlaceholderColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppPlaceholderTextColorLight}"
+                                         Dark="{StaticResource AppPlaceholderTextColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Background" Value="{DynamicResource AppSurfaceBrush}" />
+                <Setter Property="Margin" Value="0,6" />
+            </Style>
+
+            <Style TargetType="Switch">
+                <Setter Property="ThumbColor" Value="White" />
+                <Setter Property="OnColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                         Dark="{StaticResource AppAccentColorDark}" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="ActivityIndicator">
+                <Setter Property="Color">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                         Dark="{StaticResource AppAccentColorDark}" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="ProgressBar">
+                <Setter Property="ProgressColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppAccentColorLight}"
+                                         Dark="{StaticResource AppAccentColorDark}" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Divider -->
+            <Style x:Key="DividerBoxView" TargetType="BoxView">
+                <Setter Property="HeightRequest" Value="1" />
+                <Setter Property="Color" Value="{DynamicResource AppDividerBrush}" />
+                <Setter Property="Opacity" Value="1" />
+                <Setter Property="HorizontalOptions" Value="Fill" />
+            </Style>
+
+            <!-- Card container -->
+            <Style x:Key="CardContentView" TargetType="ContentView">
+                <Setter Property="Background" Value="{DynamicResource AppSurfaceBrush}" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="Margin" Value="0,10" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="Black" Opacity="0.15" Radius="16" Offset="0,6" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Navigation styling -->
+            <Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppSurfaceColorLight}"
+                                         Dark="{StaticResource AppSurfaceColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BarTextColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppTextColorLight}"
+                                         Dark="{StaticResource AppTextColorDark}" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="Shell">
+                <Setter Property="BackgroundColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppSurfaceColorLight}"
+                                         Dark="{StaticResource AppSurfaceColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ForegroundColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppTextColorLight}"
+                                         Dark="{StaticResource AppTextColorDark}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="TitleColor">
+                    <Setter.Value>
+                        <AppThemeBinding Light="{StaticResource AppTextColorLight}"
+                                         Dark="{StaticResource AppTextColorDark}" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
